@@ -1,0 +1,463 @@
+.stadium {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0a0e17 0%, #121a28 25%, #182030 40%, #1a3a1a 55%, #1e5a1e 75%, #2a7a2a 100%);
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ===== SKY ===== */
+.sky { position: absolute; inset: 0; height: 25%; }
+
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+/* ===== ROOF STRUCTURE ===== */
+.roof-structure {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 22%;
+  pointer-events: none;
+}
+
+.roof-beam {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: 2px;
+  background: linear-gradient(to top, rgba(100, 100, 120, 0.4), transparent 80%);
+}
+
+.roof-beam.b1 { left: 10%; }
+.roof-beam.b2 { left: 30%; }
+.roof-beam.b3 { left: 50%; }
+.roof-beam.b4 { left: 70%; }
+.roof-beam.b5 { left: 90%; }
+
+/* ===== LIGHT STRIP ===== */
+.light-strip {
+  position: absolute;
+  top: 20%;
+  left: 5%; right: 5%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.strip-light {
+  width: 8px; height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #fff, 0 0 15px rgba(255, 250, 220, 0.5), 0 4px 30px rgba(255, 240, 180, 0.15);
+  animation: light-pulse 4s ease-in-out infinite;
+}
+
+@keyframes light-pulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+/* ===== UPPER DECK ===== */
+.upper-deck {
+  position: absolute;
+  top: 22%;
+  left: 0; right: 0;
+  height: 10%;
+  display: flex;
+  overflow: hidden;
+}
+
+.deck-section {
+  background: linear-gradient(180deg, #1e2a5a 0%, #2a3a6a 40%, #3a4a7a 100%);
+  border-bottom: 2px solid #2a3a6a;
+}
+
+.deck-section.left { flex: 0 0 28%; border-radius: 0 0 40% 0; }
+.deck-section.center { flex: 1; }
+.deck-section.right { flex: 0 0 28%; border-radius: 0 0 0 40%; }
+
+/* ===== SCOREBOARD ===== */
+.scoreboard {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.sb-frame {
+  background: #0a0a14;
+  border: 3px solid #333;
+  border-radius: 4px;
+  display: flex;
+  gap: 12px;
+  padding: 6px 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 200, 50, 0.08);
+}
+
+.sb-screen { text-align: center; padding-right: 10px; border-right: 1px solid #333; }
+.sb-player { font-size: 1.6rem; }
+.sb-name { font-size: 0.5rem; font-weight: 800; color: #ffcc00; letter-spacing: 1.5px; margin-top: 2px; }
+.sb-stats { font-size: 0.42rem; color: #999; margin-top: 1px; }
+.sb-scores { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.sb-team-row { display: flex; gap: 8px; align-items: baseline; font-size: 0.5rem; color: #888; font-weight: 600; }
+.sb-num { font-size: 0.75rem; color: #ffcc00; font-weight: 800; }
+.sb-inning { font-size: 0.4rem; color: #4ade80; font-weight: 700; letter-spacing: 1px; margin-top: 2px; }
+
+/* ===== AD RIBBON — outfield wall ===== */
+.ad-ribbon {
+  position: absolute;
+  top: 43%;
+  left: 5%; right: 5%;
+  height: 18px;
+  background: linear-gradient(180deg, #0d2a0d 0%, #0a220a 100%);
+  border-top: 3px solid #2a6a2a;
+  border-bottom: 2px solid #061a06;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  border-radius: 0 0 50% 50% / 0 0 30% 30%;
+  overflow: hidden;
+}
+
+.ad { flex: 1; text-align: center; font-size: 0.4rem; font-weight: 800; letter-spacing: 0.5px; color: #ccc; white-space: nowrap; padding: 0 2px; }
+.ad.highlight { color: #ffcc00; }
+
+/* ===== LOWER DECK — seat bowl sides ===== */
+.lower-deck {
+  position: absolute;
+  top: 32%;
+  left: 0; right: 0;
+  height: 14%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.seat-section { position: absolute; top: 0; bottom: 0; }
+
+.stands-left { left: 0; width: 22%; display: flex; flex-direction: column; gap: 1px; }
+.stands-right { right: 0; width: 22%; display: flex; flex-direction: column; gap: 1px; }
+
+.seat-row {
+  flex: 1;
+  background: linear-gradient(180deg, #2a3a7a 0%, #3344aa 50%, #2a3a7a 100%);
+  opacity: calc(0.9 - var(--row) * 0.05);
+}
+
+.stands-left .seat-row { border-radius: 0 4px 4px 0; margin-right: calc(var(--row) * 4%); }
+.stands-right .seat-row { border-radius: 4px 0 0 4px; margin-left: calc(var(--row) * 4%); }
+
+/* ===== FOUL POLES ===== */
+.foul-pole {
+  position: absolute;
+  width: 3px;
+  background: #ffcc00;
+  z-index: 4;
+  box-shadow: 0 0 6px rgba(255, 204, 0, 0.4);
+}
+
+.pole-left { top: 25%; left: 22%; height: 22%; }
+.pole-right { top: 25%; right: 22%; height: 22%; }
+
+/* ===== THE FIELD ===== */
+/* The field area is positioned so the diamond falls in the press box window viewport (~58-75% of screen) */
+.field-area {
+  position: absolute;
+  top: 45%;
+  left: 15%;
+  right: 15%;
+  height: 40%;
+  z-index: 2;
+}
+
+/* Outfield grass */
+.outfield-grass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1a5a1a 0%, #2a7a2a 30%, #2d8a2d 60%, #3a9a3a 100%);
+}
+
+/* Mowing pattern */
+.mow-pattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mow-ray {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 120%;
+  background: rgba(255, 255, 255, 0.04);
+  transform-origin: bottom center;
+  transform: rotate(var(--angle));
+}
+
+/* Dirt infield — positioned using TOP so it's in the upper portion of the field */
+.dirt-diamond {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 50%;
+  padding-bottom: 40%;
+  transform: translateX(-50%) rotate(45deg);
+  background: radial-gradient(ellipse at center,
+    #a0781e 0%, #8b6914 30%, #7a5c12 60%, rgba(100, 75, 15, 0.6) 85%, transparent 100%);
+  border-radius: 8%;
+  z-index: 2;
+}
+
+/* Green grass cutout inside basepaths */
+.infield-grass-cutout {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 32%;
+  padding-bottom: 24%;
+  transform: translateX(-50%) rotate(45deg);
+  background: #2a7a2a;
+  border-radius: 4%;
+  z-index: 3;
+}
+
+/* Base paths — chalk lines */
+.basepath {
+  position: absolute;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 4;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* Home to 1st */
+.path-1b {
+  top: 52%;
+  left: 50%;
+  width: 22%;
+  transform: rotate(-42deg);
+  transform-origin: left center;
+}
+
+/* Home to 3rd */
+.path-3b {
+  top: 52%;
+  right: 50%;
+  width: 22%;
+  transform: rotate(42deg);
+  transform-origin: right center;
+}
+
+/* 1st to 2nd */
+.path-1b-2b {
+  top: 20%;
+  left: 59%;
+  width: 18%;
+  transform: rotate(-138deg);
+  transform-origin: left center;
+}
+
+/* 3rd to 2nd */
+.path-3b-2b {
+  top: 20%;
+  right: 59%;
+  width: 18%;
+  transform: rotate(138deg);
+  transform-origin: right center;
+}
+
+/* Foul lines to outfield */
+.foul-line {
+  position: absolute;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  z-index: 3;
+}
+
+.line-right {
+  top: 55%;
+  left: 50%;
+  width: 55%;
+  transform: rotate(-22deg);
+  transform-origin: left center;
+}
+
+.line-left {
+  top: 55%;
+  right: 50%;
+  width: 55%;
+  transform: rotate(22deg);
+  transform-origin: right center;
+}
+
+/* Bases — positioned from top */
+.base { position: absolute; z-index: 5; }
+
+.home-plate {
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  clip-path: polygon(50% 0%, 100% 30%, 100% 100%, 0% 100%, 0% 30%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+.first-base {
+  top: 32%;
+  left: 66%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.second-base {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.third-base {
+  top: 32%;
+  right: 66%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Pitcher's mound */
+.mound {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.mound-dirt {
+  width: 26px; height: 26px;
+  background: radial-gradient(circle, #a0781e 0%, #8b6914 50%, transparent 80%);
+  border-radius: 50%;
+}
+
+.mound-rubber {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px; height: 3px;
+  background: #fff;
+  border-radius: 1px;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+/* Home plate dirt area */
+.home-dirt {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26%;
+  height: 20%;
+  background: radial-gradient(ellipse at 50% 40%, #a0781e 0%, #8b6914 30%, rgba(120, 90, 20, 0.4) 60%, transparent 85%);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Batter's boxes */
+.batters-box {
+  position: absolute;
+  top: 58%;
+  width: 8px; height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 5;
+}
+
+.box-left { left: 45%; }
+.box-right { left: 53%; }
+
+/* Base dirt circles */
+.base-circle {
+  position: absolute;
+  width: 20px; height: 20px;
+  background: radial-gradient(circle, rgba(139, 105, 20, 0.6) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.circle-1b { top: 29%; left: 64%; }
+.circle-3b { top: 29%; right: 64%; }
+
+/* ===== CROWD ===== */
+.crowd {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.crowd-person {
+  position: absolute;
+  width: 4px; height: 5px;
+  border-radius: 40% 40% 20% 20%;
+  animation: crowd-wave 6s ease-in-out infinite;
+}
+
+@keyframes crowd-wave {
+  0%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-3px); }
+  20% { transform: translateY(0); }
+}
+
+/* ===== FLAG ===== */
+.flag-area {
+  position: absolute;
+  top: 5%;
+  left: 32%;
+  z-index: 4;
+}
+
+.flag-pole-bar {
+  width: 2px; height: 30px;
+  background: linear-gradient(to top, #888, #ccc);
+  margin: 0 auto;
+}
+
+.flag {
+  width: 28px; height: 16px;
+  position: relative;
+  overflow: hidden;
+  animation: flag-wave 4s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes flag-wave {
+  0%, 100% { transform: skewY(0deg); }
+  25% { transform: skewY(1.5deg); }
+  75% { transform: skewY(-1deg); }
+}
+
+.flag-stripes { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.fstripe { flex: 1; }
+.fstripe.red { background: #c41e3a; }
+.fstripe.white { background: #fff; }
+
+.flag-canton {
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%; height: 50%;
+  background: #002868;
+}

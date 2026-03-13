@@ -1,0 +1,254 @@
+/* ===== PRESS BOX — enclosed room above the field ===== */
+.press-box {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  height: 42%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== CEILING — fully opaque dark surface ===== */
+.pb-ceiling {
+  flex: 0 0 6%;
+  background: linear-gradient(180deg, #1a1510 0%, #221c14 60%, #2a2218 100%);
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid #3a3025;
+  position: relative;
+  z-index: 6;
+}
+
+.ceiling-lights {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+  display: flex;
+  justify-content: space-around;
+}
+
+.ceiling-light {
+  width: 36px;
+  height: 5px;
+  background: rgba(255, 220, 150, 0.8);
+  border-radius: 0 0 10px 10px;
+  box-shadow:
+    0 2px 8px rgba(255, 200, 100, 0.4),
+    0 6px 25px rgba(255, 180, 80, 0.15),
+    0 12px 50px rgba(255, 160, 60, 0.06);
+  animation: light-flicker 8s ease-in-out infinite;
+}
+
+.ceiling-light:nth-child(2) { animation-delay: 2.5s; }
+.ceiling-light:nth-child(3) { animation-delay: 5s; }
+
+@keyframes light-flicker {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+  92% { opacity: 0.7; }
+}
+
+/* ===== WINDOW — transparent strip, field shows through ===== */
+.pb-window {
+  flex: 0 0 34%;
+  position: relative;
+  /* This area is transparent — the stadium behind shows through */
+  border-left: 6px solid #3a3025;
+  border-right: 6px solid #3a3025;
+}
+
+.window-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 20, 30, 0.2) 0%,
+    rgba(10, 15, 25, 0.08) 50%,
+    rgba(15, 20, 30, 0.15) 100%
+  );
+  pointer-events: none;
+}
+
+.window-reflection {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 60%;
+  height: 30%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 100%
+  );
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Window frame mullions */
+.window-mullion {
+  position: absolute;
+  background: #4a3d30;
+  z-index: 2;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.window-mullion.v1 {
+  top: 0;
+  bottom: 0;
+  left: 33%;
+  width: 4px;
+}
+
+.window-mullion.v2 {
+  top: 0;
+  bottom: 0;
+  left: 66%;
+  width: 4px;
+}
+
+.window-mullion.h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+}
+
+/* ===== ROOM — fully opaque interior below window ===== */
+.pb-room {
+  flex: 1;
+  position: relative;
+  overflow: visible;
+}
+
+/* Back wall — dark wood paneling */
+.pb-back-wall {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #352b20 0%,
+    #2e251b 20%,
+    #282015 60%,
+    #231c12 100%
+  );
+  /* Subtle vertical wood grain texture */
+  background-image:
+    linear-gradient(180deg, #352b20 0%, #231c12 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 30px,
+      rgba(0, 0, 0, 0.05) 30px,
+      rgba(0, 0, 0, 0.05) 31px
+    );
+}
+
+/* Wood panel groove lines */
+.panel-groove {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: 1px 0 0 rgba(255, 200, 100, 0.03);
+}
+
+.panel-groove.g1 { left: 20%; }
+.panel-groove.g2 { left: 40%; }
+.panel-groove.g3 { left: 60%; }
+.panel-groove.g4 { left: 80%; }
+
+/* Warm light pools on the wall from ceiling lights */
+.wall-light-spill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background:
+    radial-gradient(ellipse at 25% 0%, rgba(255, 200, 100, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 200, 100, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 0%, rgba(255, 200, 100, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Window sill — thick wooden ledge between window and wall */
+.pb-sill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(180deg, #5a4a38 0%, #4a3c2c 50%, #3a3025 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 220, 150, 0.1);
+  z-index: 3;
+}
+
+/* Character stations — positioned in front of the wall */
+.character-stations {
+  position: absolute;
+  top: 15%;
+  bottom: 45%;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 5;
+}
+
+/* Desk — wooden surface across the bottom */
+.pb-desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    180deg,
+    #4a3828 0%,
+    #3d2e1e 8%,
+    #352818 50%,
+    #2d2215 100%
+  );
+  z-index: 4;
+}
+
+.desk-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(180deg, #6b5740 0%, #5a4a38 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 220, 150, 0.15);
+}
+
+/* ===== SIDE WALLS — seal left & right edges ===== */
+.pb-side-wall {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #1a1510 0%, #2e251b 30%, #282015 100%);
+  z-index: 7;
+}
+
+.pb-side-wall.left {
+  left: 0;
+  border-radius: 6px 0 0 0;
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.pb-side-wall.right {
+  right: 0;
+  border-radius: 0 6px 0 0;
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.3);
+}

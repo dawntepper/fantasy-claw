@@ -1,0 +1,217 @@
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 200px;
+  position: relative;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character:hover {
+  background: rgba(255, 200, 100, 0.06);
+}
+
+.character--active {
+  background: rgba(255, 200, 100, 0.1);
+  box-shadow:
+    0 0 0 1px var(--accent, #a78bfa),
+    0 0 20px rgba(255, 200, 100, 0.08);
+}
+
+/* Status */
+.character-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--status-color);
+}
+
+.character-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-color);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Avatar */
+.character-avatar {
+  font-size: 3.75rem;
+  line-height: 1;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.character:hover .character-avatar {
+  transform: scale(1.1);
+}
+
+.character--active .character-avatar {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Character-specific animations */
+.character--analyzing .character-avatar {
+  animation: analyze-bob 4s ease-in-out infinite;
+}
+
+.character--scouting .character-avatar {
+  animation: scout-look 5s ease-in-out infinite;
+}
+
+.character--idle .character-avatar {
+  animation: idle-breathe 6s ease-in-out infinite;
+}
+
+/* Override animation when active */
+.character--active.character--analyzing .character-avatar,
+.character--active.character--scouting .character-avatar,
+.character--active.character--idle .character-avatar {
+  animation: none;
+  transform: scale(1.15);
+}
+
+@keyframes analyze-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-2deg); }
+  75% { transform: translateY(-1px) rotate(2deg); }
+}
+
+@keyframes scout-look {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(0); }
+}
+
+@keyframes idle-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.02); }
+}
+
+/* Accessories */
+.accessory {
+  position: absolute;
+  font-size: 1rem;
+}
+
+.accessory.glasses {
+  top: -4px;
+  right: -10px;
+  font-size: 0.9rem;
+}
+
+.accessory.headset {
+  top: -8px;
+  left: -8px;
+  font-size: 0.9rem;
+}
+
+/* Nameplate */
+.character-nameplate {
+  text-align: center;
+  padding: 4px 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  border-left: 2px solid var(--accent);
+}
+
+.character-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #f0e6d0;
+  letter-spacing: 0.5px;
+}
+
+.character-role {
+  font-size: 0.55rem;
+  color: #8a8070;
+  margin-top: 1px;
+}
+
+/* Desk items */
+.character-desk-items {
+  display: flex;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.desk-item {
+  animation: item-float 3s ease-in-out infinite;
+}
+
+@keyframes item-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Activity indicator bars */
+.character-activity {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 16px;
+  margin-top: 4px;
+}
+
+.activity-bar {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0.6;
+  animation: bar-dance 1.2s ease-in-out infinite;
+}
+
+.activity-bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+.activity-bar:nth-child(2) { height: 70%; animation-delay: 0.15s; }
+.activity-bar:nth-child(3) { height: 50%; animation-delay: 0.3s; }
+.activity-bar:nth-child(4) { height: 80%; animation-delay: 0.45s; }
+.activity-bar:nth-child(5) { height: 30%; animation-delay: 0.6s; }
+
+@keyframes bar-dance {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.4); }
+}
+
+/* Bear standby */
+.character--idle .activity-bar {
+  animation-duration: 3s;
+  opacity: 0.3;
+}
+
+.character--idle .character-status-dot {
+  animation-duration: 4s;
+}
+
+/* Click hint */
+.click-hint {
+  font-size: 0.45rem;
+  color: rgba(255, 220, 150, 0);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  margin-top: 2px;
+}
+
+.character:hover .click-hint {
+  color: rgba(255, 220, 150, 0.5);
+}
+
+.character--active .click-hint {
+  color: var(--accent);
+}

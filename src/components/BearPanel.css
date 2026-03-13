@@ -1,0 +1,253 @@
+/* Bear chat panel */
+.bear-panel {
+  border-right: 1px solid rgba(255, 200, 100, 0.06);
+}
+
+.bear-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bear-messages::-webkit-scrollbar { width: 3px; }
+.bear-messages::-webkit-scrollbar-track { background: transparent; }
+.bear-messages::-webkit-scrollbar-thumb { background: rgba(255, 200, 100, 0.1); border-radius: 2px; }
+
+.bear-msg { display: flex; }
+.bear-msg--bear { justify-content: flex-start; }
+.bear-msg--user { justify-content: flex-end; }
+
+.bear-bubble {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.bear-msg--bear .bear-bubble {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e8e0d0;
+  border-left: 2px solid #60a5fa;
+  border-radius: 2px 10px 10px 10px;
+}
+
+.bear-msg--user .bear-bubble {
+  background: rgba(96, 165, 250, 0.1);
+  color: #c8d8f0;
+  border-radius: 10px 2px 10px 10px;
+}
+
+/* Empty state */
+.bear-empty {
+  text-align: center;
+  color: #7a7060;
+  font-size: 0.78rem;
+  padding: 40px 20px;
+  line-height: 1.5;
+}
+
+/* Input area — always at bottom */
+.bear-input-area {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 200, 100, 0.06);
+  flex-shrink: 0;
+}
+
+.bear-input {
+  flex: 1;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 200, 100, 0.06);
+  border-radius: 6px;
+  color: #e0d8c8;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.bear-input:focus { border-color: rgba(96, 165, 250, 0.25); }
+.bear-input::placeholder { color: #5a5548; }
+
+.bear-send {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: #60a5fa;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bear-send:hover { opacity: 0.8; }
+.bear-send:disabled { opacity: 0.4; cursor: default; }
+.bear-input:disabled { opacity: 0.5; }
+
+/* Clear chat button */
+.bear-clear {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #6a6050;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.bear-clear:hover {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.08);
+}
+
+/* Thinking state */
+.bear-thinking {
+  font-size: 0.78rem;
+  color: #8a8070;
+  animation: bear-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes bear-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ===== Bear markdown styles ===== */
+.bear-md {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #e8e0d0;
+}
+
+.bear-md > *:first-child { margin-top: 0; }
+.bear-md > *:last-child { margin-bottom: 0; }
+
+.bear-md p {
+  margin: 0 0 8px;
+}
+
+.bear-md p:last-child { margin-bottom: 0; }
+
+/* Headers */
+.bear-md h1, .bear-md h2, .bear-md h3,
+.bear-md h4, .bear-md h5, .bear-md h6 {
+  color: #f0e8d8;
+  margin: 10px 0 5px;
+  line-height: 1.3;
+}
+
+.bear-md h1 { font-size: 1.05rem; }
+.bear-md h2 { font-size: 0.95rem; }
+.bear-md h3 { font-size: 0.88rem; }
+
+/* Bold & italic */
+.bear-md strong { color: #fff; font-weight: 700; }
+.bear-md em { color: #c8c0b0; font-style: italic; }
+
+/* Lists */
+.bear-md ul, .bear-md ol {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.bear-md li {
+  margin-bottom: 4px;
+}
+
+.bear-md li::marker {
+  color: #60a5fa;
+}
+
+/* Inline code */
+.bear-md code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  color: #fb923c;
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+/* Code blocks */
+.bear-md pre {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 200, 100, 0.06);
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin: 6px 0;
+  overflow-x: auto;
+}
+
+.bear-md pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.75rem;
+  color: #c8c0b0;
+}
+
+/* Tables */
+.bear-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.75rem;
+}
+
+.bear-md th {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 2px solid rgba(96, 165, 250, 0.3);
+  color: #f0e8d8;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.3px;
+}
+
+.bear-md td {
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(255, 200, 100, 0.06);
+  color: #c8c0b0;
+}
+
+.bear-md tr:last-child td {
+  border-bottom: none;
+}
+
+.bear-md tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Blockquotes */
+.bear-md blockquote {
+  margin: 6px 0;
+  padding: 4px 10px;
+  border-left: 2px solid #60a5fa;
+  color: #b8ad9e;
+  font-style: italic;
+}
+
+/* Horizontal rules */
+.bear-md hr {
+  border: none;
+  border-top: 1px solid rgba(255, 200, 100, 0.08);
+  margin: 8px 0;
+}
+
+/* Links */
+.bear-md a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.bear-md a:hover {
+  text-decoration: underline;
+}

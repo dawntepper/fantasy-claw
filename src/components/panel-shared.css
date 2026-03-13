@@ -1,0 +1,112 @@
+/* ===== Shared panel styles ===== */
+.panel {
+  width: 320px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(16, 14, 11, 0.97);
+  border-right: 1px solid rgba(255, 200, 100, 0.06);
+  flex-shrink: 0;
+}
+
+.panel-hdr {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 200, 100, 0.06);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-hdr-emoji { font-size: 1.4rem; }
+
+.panel-hdr-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f0e6d0;
+  letter-spacing: 0.3px;
+}
+
+.panel-hdr-sub {
+  font-size: 0.65rem;
+  color: #9a9080;
+  margin-top: 1px;
+}
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+.panel-body::-webkit-scrollbar { width: 3px; }
+.panel-body::-webkit-scrollbar-track { background: transparent; }
+.panel-body::-webkit-scrollbar-thumb { background: rgba(255, 200, 100, 0.1); border-radius: 2px; }
+
+/* Sections */
+.p-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.p-section-heading {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #f0e6d0;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--accent, #a78bfa);
+  margin-bottom: 4px;
+}
+
+.p-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.p-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 5px;
+  border-left: 2px solid transparent;
+  transition: background 0.15s;
+}
+
+.p-item:hover { background: rgba(255, 255, 255, 0.045); }
+
+.p-item--hot {
+  border-left-color: #ff6b6b;
+  background: rgba(255, 100, 100, 0.035);
+}
+
+.p-item-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f0e8d8;
+}
+
+.p-item-detail {
+  font-size: 0.68rem;
+  color: #b8ad9e;
+}
+
+.p-item-meta {
+  font-size: 0.6rem;
+  color: #9a9080;
+  margin-top: 1px;
+  line-height: 1.3;
+}
+
+.p-empty {
+  font-size: 0.7rem;
+  color: #8a8070;
+  padding: 10px 8px;
+  text-align: center;
+  font-style: italic;
+}
